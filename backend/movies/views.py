@@ -1,13 +1,8 @@
-from rest_framework import generics
+from rest_framework import viewsets
 from .models import Movie
 from .serializers import MovieSerializer
 
 
-class ListMovie(generics.ListAPIView):
-    queryset = Movie.objects.all()
-    serializer_class = MovieSerializer
-
-
-class DetailMovie(generics.RetrieveAPIView):
+class MovieViewSet(viewsets.ModelViewSet):
     queryset = Movie.objects.all()
     serializer_class = MovieSerializer
