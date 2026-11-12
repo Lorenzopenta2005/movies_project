@@ -1,7 +1,18 @@
+from django.contrib.auth import get_user_model
 from django.db import models
+
+USER = get_user_model()
+
+__all__ = ['Movie']
 
 
 class Movie(models.Model):
+    owner = models.ForeignKey(
+        USER,
+        on_delete=models.PROTECT,
+        default=None,
+        null=True,
+    )
     title = models.CharField(max_length=250)
     subtitle = models.CharField(
         max_length=250,
