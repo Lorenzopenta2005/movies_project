@@ -1,0 +1,9 @@
+#headerBackground {
+  background: url('/assets/img/cinema-banner.jpg') center;
+  background-size: cover;
+  opacity: 0.92;
+  margin: 0;
+  height: 30vh;
+  min-height: 180px;
+  width: 100%;
+}
