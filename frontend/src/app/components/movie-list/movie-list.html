@@ -1,0 +1,17 @@
+<div class="row">
+  <div class="col-12">
+    <div id="movies" class="bg-white shadow-sm p-4 rounded-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-center">
+        <h2 class="fw-bold mb-0">Film</h2>
+      </div>
+      <hr />
+      <div class="movie-container">
+        @for (movie of movieList(); track movie.id) {
+          <app-movie-item [movie]="movie"></app-movie-item>
+        } @empty {
+          <p class="text-muted mb-0">Nessun film presente nel catalogo.</p>
+        }
+      </div>
+    </div>
+  </div>
+</div>

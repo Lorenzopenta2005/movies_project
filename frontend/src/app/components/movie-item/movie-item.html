@@ -1,0 +1,13 @@
+<div class="card shadow-sm w-100 h-100">
+  <div class="card-body">
+    <h3 class="card-title h5 fw-semibold mb-1">{{ movie().title }}</h3>
+    @if (movie().subtitle) {
+      <p class="text-secondary small mb-2">{{ movie().subtitle }}</p>
+    }
+    <p class="small text-muted mb-2">
+      <span class="fa-solid fa-clapperboard me-1"></span>
+      Regia: {{ movie().director }}
+    </p>
+    <p class="card-text text-break mb-0">{{ movie().description }}</p>
+  </div>
+</div>
