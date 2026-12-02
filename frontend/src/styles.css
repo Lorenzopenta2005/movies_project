@@ -1,1 +1,9 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  height: 100%;
+}
+
+body {
+  height: 100%;
+  background-color: #f4f6f9;
+  color: #212529;
+}
