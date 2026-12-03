@@ -28,4 +28,7 @@
   </div>
 </div>
 
-<app-movie-modal [channelList]="channelList()"></app-movie-modal>
+<app-movie-modal
+  [channelList]="channelList()"
+  (saveMovieEvent)="onSaveMovie($event)"
+></app-movie-modal>

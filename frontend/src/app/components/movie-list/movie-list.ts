@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { Movie } from '../../models/movie';
+import { Movie, MoviePayload } from '../../models/movie';
 import { StreamingChannel } from '../../models/streaming-channel';
 import { MovieApi } from '../../services/movie-api';
 import { MovieItem } from '../movie-item/movie-item';
@@ -46,6 +46,19 @@ export class MovieList implements OnInit, OnDestroy {
         },
         error: (e: HttpErrorResponse) => {
           console.error(`Errore caricamento canali: ${e.status} - ${e.message}`);
+        },
+      }),
+    );
+  }
+
+  onSaveMovie(movie: MoviePayload): void {
+    this.subscription.add(
+      this.api.createMovie(movie).subscribe({
+        error: (e: HttpErrorResponse) => {
+          console.error(`Errore salvataggio film: ${e.status} - ${e.message}`);
+        },
+        complete: () => {
+          this.onGetMovieList();
         },
       }),
     );
