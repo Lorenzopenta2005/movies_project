@@ -4,4 +4,7 @@ export interface Movie {
   subtitle?: string | null;
   director: string;
   description: string;
+  streaming_channel?: number | null;
 }
+
+export type MoviePayload = Omit<Movie, 'id'>;

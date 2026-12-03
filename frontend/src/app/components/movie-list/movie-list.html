@@ -1,8 +1,17 @@
 <div class="row">
   <div class="col-12">
     <div id="movies" class="bg-white shadow-sm p-4 rounded-3">
-      <div class="d-flex flex-wrap justify-content-between align-items-center">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
         <h2 class="fw-bold mb-0">Film</h2>
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-bs-toggle="modal"
+          data-bs-target="#movieModal"
+        >
+          <span class="fa-solid fa-plus me-1"></span>
+          Aggiungi film
+        </button>
       </div>
       <hr />
       <div class="movie-container">
@@ -18,3 +27,5 @@
     </div>
   </div>
 </div>
+
+<app-movie-modal [channelList]="channelList()"></app-movie-modal>

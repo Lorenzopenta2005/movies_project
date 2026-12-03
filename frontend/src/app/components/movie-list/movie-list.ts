@@ -2,23 +2,27 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { Movie } from '../../models/movie';
+import { StreamingChannel } from '../../models/streaming-channel';
 import { MovieApi } from '../../services/movie-api';
 import { MovieItem } from '../movie-item/movie-item';
+import { MovieModal } from '../movie-modal/movie-modal';
 
 @Component({
-  imports: [MovieItem],
+  imports: [MovieItem, MovieModal],
   selector: 'app-movie-list',
   styleUrl: './movie-list.css',
   templateUrl: './movie-list.html',
 })
 export class MovieList implements OnInit, OnDestroy {
   movieList = signal<Movie[]>([]);
+  channelList = signal<StreamingChannel[]>([]);
   private subscription: Subscription = new Subscription();
 
   constructor(private api: MovieApi) {}
 
   ngOnInit(): void {
     this.onGetMovieList();
+    this.onGetChannelList();
   }
 
   onGetMovieList(): void {
@@ -29,6 +33,19 @@ export class MovieList implements OnInit, OnDestroy {
         },
         error: (e: HttpErrorResponse) => {
           console.error(`Errore di connessione API: ${e.status} - ${e.message}`);
+        },
+      }),
+    );
+  }
+
+  onGetChannelList(): void {
+    this.subscription.add(
+      this.api.getChannelList().subscribe({
+        next: (channels: StreamingChannel[]): void => {
+          this.channelList.set(channels);
+        },
+        error: (e: HttpErrorResponse) => {
+          console.error(`Errore caricamento canali: ${e.status} - ${e.message}`);
         },
       }),
     );

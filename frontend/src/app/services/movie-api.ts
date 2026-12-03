@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Service, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Movie } from '../models/movie';
+import { StreamingChannel } from '../models/streaming-channel';
 
 @Service()
 export class MovieApi {
@@ -10,6 +11,10 @@ export class MovieApi {
 
   getMovieList(): Observable<Movie[]> {
     return this.http.get<Movie[]>(`${this.API_URL}/movies/`);
+  }
+
+  getChannelList(): Observable<StreamingChannel[]> {
+    return this.http.get<StreamingChannel[]>(`${this.API_URL}/streaming-channels/`);
   }
 
   deleteMovie(movieId: number): Observable<void> {

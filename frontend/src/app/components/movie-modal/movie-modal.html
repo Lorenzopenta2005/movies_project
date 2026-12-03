@@ -1,0 +1,59 @@
+<div
+  class="modal fade"
+  id="movieModal"
+  tabindex="-1"
+  aria-labelledby="movieModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="movieModalLabel">Aggiungi nuovo film</h1>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Chiudi"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="movieForm" (ngSubmit)="onSubmit()">
+          <div class="mb-3">
+            <label for="title" class="form-label">Titolo</label>
+            <input type="text" id="title" class="form-control" formControlName="title" />
+          </div>
+          <div class="mb-3">
+            <label for="subtitle" class="form-label">Sottotitolo</label>
+            <input type="text" id="subtitle" class="form-control" formControlName="subtitle" />
+          </div>
+          <div class="mb-3">
+            <label for="director" class="form-label">Regista</label>
+            <input type="text" id="director" class="form-control" formControlName="director" />
+          </div>
+          <div class="mb-3">
+            <label for="description" class="form-label">Descrizione</label>
+            <textarea
+              id="description"
+              class="form-control"
+              rows="3"
+              formControlName="description"
+            ></textarea>
+          </div>
+          <div class="mb-3">
+            <label for="streaming_channel" class="form-label">Piattaforma streaming</label>
+            <select id="streaming_channel" class="form-select" formControlName="streaming_channel">
+              <option value="">Nessuna piattaforma</option>
+              @for (channel of channelList(); track channel.id) {
+                <option [value]="channel.id">{{ channel.name }}</option>
+              }
+            </select>
+          </div>
+          <div class="d-flex gap-2 justify-content-end mt-4">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Chiudi</button>
+            <button type="submit" class="btn btn-success">Salva film</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
