@@ -7,7 +7,10 @@
       <hr />
       <div class="movie-container">
         @for (movie of movieList(); track movie.id) {
-          <app-movie-item [movie]="movie"></app-movie-item>
+          <app-movie-item
+            [movie]="movie"
+            (deleteMovieEvent)="onDeleteMovie(movie.id)"
+          ></app-movie-item>
         } @empty {
           <p class="text-muted mb-0">Nessun film presente nel catalogo.</p>
         }

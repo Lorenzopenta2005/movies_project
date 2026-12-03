@@ -1,6 +1,27 @@
 <div class="card shadow-sm w-100 h-100">
   <div class="card-body">
-    <h3 class="card-title h5 fw-semibold mb-1">{{ movie().title }}</h3>
+    <div class="header-section">
+      <h3 class="card-title h5 fw-semibold mb-1">{{ movie().title }}</h3>
+      <div class="dropdown">
+        <button
+          class="btn btn-sm btn-link text-secondary p-1"
+          type="button"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+          aria-label="Azioni film"
+        >
+          <span class="fa-solid fa-ellipsis-vertical"></span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li>
+            <button type="button" (click)="deleteMovie()" class="dropdown-item text-danger">
+              <span class="fa-solid fa-trash me-2"></span>
+              Elimina
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
     @if (movie().subtitle) {
       <p class="text-secondary small mb-2">{{ movie().subtitle }}</p>
     }

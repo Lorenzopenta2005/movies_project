@@ -11,4 +11,8 @@ export class MovieApi {
   getMovieList(): Observable<Movie[]> {
     return this.http.get<Movie[]>(`${this.API_URL}/movies/`);
   }
+
+  deleteMovie(movieId: number): Observable<void> {
+    return this.http.delete<void>(`${this.API_URL}/movies/${movieId}/`);
+  }
 }

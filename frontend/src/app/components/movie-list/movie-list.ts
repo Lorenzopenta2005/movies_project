@@ -34,6 +34,19 @@ export class MovieList implements OnInit, OnDestroy {
     );
   }
 
+  onDeleteMovie(movieId: number): void {
+    this.subscription.add(
+      this.api.deleteMovie(movieId).subscribe({
+        error: (e: HttpErrorResponse) => {
+          console.error(`Errore eliminazione film: ${e.status} - ${e.message}`);
+        },
+        complete: () => {
+          this.onGetMovieList();
+        },
+      }),
+    );
+  }
+
   ngOnDestroy(): void {
     this.subscription.unsubscribe();
   }
