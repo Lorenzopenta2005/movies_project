@@ -1,0 +1,19 @@
+<div class="container">
+  <div class="text-center">
+    <h2>Accedi</h2>
+    <p>Inserisci le tue credenziali</p>
+  </div>
+  <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+    <div class="mb-3">
+      <label for="username" class="form-label">Nome utente</label>
+      <input type="text" id="username" class="form-control" formControlName="username" />
+    </div>
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input type="password" id="password" class="form-control" formControlName="password" />
+    </div>
+    <div class="d-flex justify-content-end mt-3">
+      <button type="submit" class="btn btn-primary">Accedi</button>
+    </div>
+  </form>
+</div>
