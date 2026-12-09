@@ -1,3 +1,7 @@
+.navbar {
+  min-height: 3.75rem;
+}
+
 #headerBackground {
   background: url('/assets/img/cinema-banner.jpg') center;
   background-size: cover;
