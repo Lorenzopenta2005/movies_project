@@ -1,8 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { LoginResponse } from '../../../models/login-response';
 import { Auth } from '../../../services/auth';
 
 @Component({
@@ -14,6 +15,7 @@ import { Auth } from '../../../services/auth';
 export class Login implements OnInit, OnDestroy {
   loginForm: FormGroup;
   returnUrl = '';
+  errorMessage = signal<string | null>(null);
   private subscription: Subscription = new Subscription();
 
   constructor(
@@ -23,8 +25,8 @@ export class Login implements OnInit, OnDestroy {
     private router: Router,
   ) {
     this.loginForm = this.formBuilder.group({
-      username: [''],
-      password: [''],
+      username: ['', Validators.required],
+      password: ['', Validators.required],
     });
   }
 
@@ -33,18 +35,27 @@ export class Login implements OnInit, OnDestroy {
   }
 
   onLogin(): void {
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
+    }
+
+    this.errorMessage.set(null);
     this.subscription.add(
       this.authService
         .login(this.loginForm.value.username, this.loginForm.value.password)
         .subscribe({
-          next: (response: object) => {
-            const data = response as { key: string };
-            localStorage.setItem('token', data.key);
+          next: (response: LoginResponse) => {
+            localStorage.setItem('token', response.key);
             this.router.navigateByUrl(this.returnUrl);
             this.loginForm.reset();
           },
           error: (e: HttpErrorResponse) => {
-            console.log(`Errore login: ${e.status}`);
+            if (e.status === 400 || e.status === 401) {
+              this.errorMessage.set('Nome utente o password non validi.');
+            } else {
+              this.errorMessage.set('Impossibile contattare il server. Riprova più tardi.');
+            }
           },
         }),
     );
