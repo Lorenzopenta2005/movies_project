@@ -1,7 +1,12 @@
-import { Component, EventEmitter, InputSignal, Output, input } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { MoviePayload } from '../../models/movie';
+import { Component, EventEmitter, InputSignal, Output, effect, input } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Movie, MoviePayload } from '../../models/movie';
 import { StreamingChannel } from '../../models/streaming-channel';
+
+export interface MovieSaveRequest {
+  id?: number;
+  payload: MoviePayload;
+}
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -12,19 +17,46 @@ import { StreamingChannel } from '../../models/streaming-channel';
 export class MovieModal {
   movieForm: FormGroup;
   channelList: InputSignal<StreamingChannel[]> = input.required<StreamingChannel[]>();
-  @Output() saveMovieEvent: EventEmitter<MoviePayload> = new EventEmitter();
+  movieToEdit: InputSignal<Movie | null> = input<Movie | null>(null);
+  @Output() saveMovieEvent: EventEmitter<MovieSaveRequest> = new EventEmitter();
 
   constructor(private formBuilder: FormBuilder) {
     this.movieForm = this.formBuilder.group({
-      title: [''],
+      title: ['', Validators.required],
       subtitle: [''],
-      director: [''],
-      description: [''],
+      director: ['', Validators.required],
+      description: ['', Validators.required],
       streaming_channel: [''],
+    });
+
+    effect(() => {
+      const movie = this.movieToEdit();
+      if (movie) {
+        this.movieForm.reset({
+          title: movie.title,
+          subtitle: movie.subtitle || '',
+          director: movie.director,
+          description: movie.description,
+          streaming_channel: movie.streaming_channel ? String(movie.streaming_channel) : '',
+        });
+      } else {
+        this.movieForm.reset({
+          title: '',
+          subtitle: '',
+          director: '',
+          description: '',
+          streaming_channel: '',
+        });
+      }
     });
   }
 
   onSubmit(): void {
+    if (this.movieForm.invalid) {
+      this.movieForm.markAllAsTouched();
+      return;
+    }
+
     const raw = this.movieForm.value;
     const payload: MoviePayload = {
       title: raw.title,
@@ -33,13 +65,11 @@ export class MovieModal {
       description: raw.description,
       streaming_channel: raw.streaming_channel ? Number(raw.streaming_channel) : null,
     };
-    this.saveMovieEvent.emit(payload);
-    this.movieForm.reset({
-      title: '',
-      subtitle: '',
-      director: '',
-      description: '',
-      streaming_channel: '',
+
+    const currentMovie = this.movieToEdit();
+    this.saveMovieEvent.emit({
+      id: currentMovie ? currentMovie.id : undefined,
+      payload,
     });
   }
 }

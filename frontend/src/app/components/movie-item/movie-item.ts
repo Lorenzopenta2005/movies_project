@@ -10,7 +10,12 @@ import { Movie } from '../../models/movie';
 export class MovieItem {
   movie: InputSignal<Movie> = input.required();
   channelName: InputSignal<string | null> = input<string | null>(null);
+  @Output() editMovieEvent: EventEmitter<Movie> = new EventEmitter();
   @Output() deleteMovieEvent: EventEmitter<Movie> = new EventEmitter();
+
+  editMovie(): void {
+    this.editMovieEvent.emit(this.movie());
+  }
 
   deleteMovie(): void {
     this.deleteMovieEvent.emit(this.movie());

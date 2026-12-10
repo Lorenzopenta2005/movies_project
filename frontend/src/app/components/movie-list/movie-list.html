@@ -8,6 +8,7 @@
           class="btn btn-primary"
           data-bs-toggle="modal"
           data-bs-target="#movieModal"
+          (click)="openCreateModal()"
         >
           <span class="fa-solid fa-plus me-1"></span>
           Aggiungi film
@@ -19,6 +20,7 @@
           <app-movie-item
             [movie]="movie"
             [channelName]="getChannelName(movie.streaming_channel)"
+            (editMovieEvent)="openEditModal($event)"
             (deleteMovieEvent)="onDeleteMovie(movie.id)"
           ></app-movie-item>
         } @empty {
@@ -31,5 +33,6 @@
 
 <app-movie-modal
   [channelList]="channelList()"
+  [movieToEdit]="selectedMovie()"
   (saveMovieEvent)="onSaveMovie($event)"
 ></app-movie-modal>

@@ -1,11 +1,11 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { Movie, MoviePayload } from '../../models/movie';
+import { Movie } from '../../models/movie';
 import { StreamingChannel } from '../../models/streaming-channel';
 import { MovieApi } from '../../services/movie-api';
 import { MovieItem } from '../movie-item/movie-item';
-import { MovieModal } from '../movie-modal/movie-modal';
+import { MovieModal, MovieSaveRequest } from '../movie-modal/movie-modal';
 
 @Component({
   imports: [MovieItem, MovieModal],
@@ -16,6 +16,7 @@ import { MovieModal } from '../movie-modal/movie-modal';
 export class MovieList implements OnInit, OnDestroy {
   movieList = signal<Movie[]>([]);
   channelList = signal<StreamingChannel[]>([]);
+  selectedMovie = signal<Movie | null>(null);
   private subscription: Subscription = new Subscription();
 
   constructor(private api: MovieApi) {}
@@ -23,6 +24,14 @@ export class MovieList implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.onGetMovieList();
     this.onGetChannelList();
+  }
+
+  openCreateModal(): void {
+    this.selectedMovie.set(null);
+  }
+
+  openEditModal(movie: Movie): void {
+    this.selectedMovie.set(movie);
   }
 
   onGetMovieList(): void {
@@ -51,13 +60,18 @@ export class MovieList implements OnInit, OnDestroy {
     );
   }
 
-  onSaveMovie(movie: MoviePayload): void {
+  onSaveMovie(request: MovieSaveRequest): void {
+    const call$ = request.id
+      ? this.api.updateMovie(request.id, request.payload)
+      : this.api.createMovie(request.payload);
+
     this.subscription.add(
-      this.api.createMovie(movie).subscribe({
+      call$.subscribe({
         error: (e: HttpErrorResponse) => {
           console.error(`Errore salvataggio film: ${e.status} - ${e.message}`);
         },
         complete: () => {
+          this.selectedMovie.set(null);
           this.onGetMovieList();
         },
       }),
