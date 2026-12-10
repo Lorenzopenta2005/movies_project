@@ -9,6 +9,7 @@ import { Movie } from '../../models/movie';
 })
 export class MovieItem {
   movie: InputSignal<Movie> = input.required();
+  channelName: InputSignal<string | null> = input<string | null>(null);
   @Output() deleteMovieEvent: EventEmitter<Movie> = new EventEmitter();
 
   deleteMovie(): void {

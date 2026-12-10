@@ -18,6 +18,7 @@
         @for (movie of movieList(); track movie.id) {
           <app-movie-item
             [movie]="movie"
+            [channelName]="getChannelName(movie.streaming_channel)"
             (deleteMovieEvent)="onDeleteMovie(movie.id)"
           ></app-movie-item>
         } @empty {

@@ -1,5 +1,5 @@
 <div class="card shadow-sm w-100 h-100">
-  <div class="card-body">
+  <div class="card-body d-flex flex-column">
     <div class="header-section">
       <h3 class="card-title h5 fw-semibold mb-1">{{ movie().title }}</h3>
       <div class="dropdown">
@@ -29,6 +29,14 @@
       <span class="fa-solid fa-clapperboard me-1"></span>
       Regia: {{ movie().director }}
     </p>
-    <p class="card-text text-break mb-0">{{ movie().description }}</p>
+    <p class="card-text text-break mb-3">{{ movie().description }}</p>
+    @if (channelName()) {
+      <div class="mt-auto pt-2 border-top">
+        <span class="badge text-bg-secondary">
+          <span class="fa-solid fa-tv me-1"></span>
+          {{ channelName() }}
+        </span>
+      </div>
+    }
   </div>
 </div>

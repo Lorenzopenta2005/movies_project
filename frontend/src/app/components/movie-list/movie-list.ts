@@ -77,6 +77,14 @@ export class MovieList implements OnInit, OnDestroy {
     );
   }
 
+  getChannelName(channelId?: number | null): string | null {
+    if (!channelId) {
+      return null;
+    }
+    const found = this.channelList().find((channel) => channel.id === channelId);
+    return found ? found.name : null;
+  }
+
   ngOnDestroy(): void {
     this.subscription.unsubscribe();
   }
