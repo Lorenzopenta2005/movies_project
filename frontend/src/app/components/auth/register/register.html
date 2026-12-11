@@ -1,0 +1,93 @@
+<div class="row justify-content-center">
+  <div class="col-12 col-md-7 col-lg-5">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <div class="text-center mb-4">
+          <h2 class="fw-bold mb-1">Registrazione</h2>
+          <p class="text-muted small mb-0">Registrati per iniziare il tuo catalogo film</p>
+        </div>
+
+        @if (errorMessage()) {
+          <div class="alert alert-danger" role="alert">
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+          <div class="mb-3">
+            <label for="reg-username" class="form-label">Nome utente</label>
+            <input
+              type="text"
+              id="reg-username"
+              class="form-control"
+              formControlName="username"
+              [class.is-invalid]="
+                registerForm.get('username')?.invalid && registerForm.get('username')?.touched
+              "
+            />
+            @if (registerForm.get('username')?.invalid && registerForm.get('username')?.touched) {
+              <div class="invalid-feedback">Il nome utente è obbligatorio.</div>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label for="reg-email" class="form-label">Email</label>
+            <input
+              type="email"
+              id="reg-email"
+              class="form-control"
+              formControlName="email"
+              [class.is-invalid]="
+                registerForm.get('email')?.invalid && registerForm.get('email')?.touched
+              "
+            />
+            @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+              <div class="invalid-feedback">Inserisci un indirizzo email valido.</div>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label for="reg-password1" class="form-label">Password</label>
+            <input
+              type="password"
+              id="reg-password1"
+              class="form-control"
+              formControlName="password1"
+              [class.is-invalid]="
+                registerForm.get('password1')?.invalid && registerForm.get('password1')?.touched
+              "
+            />
+            @if (registerForm.get('password1')?.invalid && registerForm.get('password1')?.touched) {
+              <div class="invalid-feedback">La password deve avere almeno 8 caratteri.</div>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label for="reg-password2" class="form-label">Conferma password</label>
+            <input
+              type="password"
+              id="reg-password2"
+              class="form-control"
+              formControlName="password2"
+              [class.is-invalid]="
+                registerForm.get('password2')?.invalid && registerForm.get('password2')?.touched
+              "
+            />
+            @if (registerForm.get('password2')?.invalid && registerForm.get('password2')?.touched) {
+              <div class="invalid-feedback">Conferma la password.</div>
+            }
+          </div>
+
+          <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-primary">Registrati</button>
+          </div>
+        </form>
+
+        <div class="text-center mt-3 small">
+          Hai già un account?
+          <a routerLink="/login">Accedi</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

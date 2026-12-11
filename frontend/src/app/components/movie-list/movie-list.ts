@@ -17,6 +17,8 @@ export class MovieList implements OnInit, OnDestroy {
   movieList = signal<Movie[]>([]);
   channelList = signal<StreamingChannel[]>([]);
   selectedMovie = signal<Movie | null>(null);
+  errorMessage = signal<string | null>(null);
+  successMessage = signal<string | null>(null);
   private subscription: Subscription = new Subscription();
 
   constructor(private api: MovieApi) {}
@@ -34,6 +36,11 @@ export class MovieList implements OnInit, OnDestroy {
     this.selectedMovie.set(movie);
   }
 
+  dismissAlerts(): void {
+    this.errorMessage.set(null);
+    this.successMessage.set(null);
+  }
+
   onGetMovieList(): void {
     this.subscription.add(
       this.api.getMovieList().subscribe({
@@ -41,7 +48,7 @@ export class MovieList implements OnInit, OnDestroy {
           this.movieList.set(movieList);
         },
         error: (e: HttpErrorResponse) => {
-          console.error(`Errore di connessione API: ${e.status} - ${e.message}`);
+          this.errorMessage.set(`Impossibile caricare i film (${e.status}).`);
         },
       }),
     );
@@ -53,14 +60,16 @@ export class MovieList implements OnInit, OnDestroy {
         next: (channels: StreamingChannel[]): void => {
           this.channelList.set(channels);
         },
-        error: (e: HttpErrorResponse) => {
-          console.error(`Errore caricamento canali: ${e.status} - ${e.message}`);
+        error: () => {
+          this.errorMessage.set('Impossibile caricare le piattaforme streaming.');
         },
       }),
     );
   }
 
   onSaveMovie(request: MovieSaveRequest): void {
+    this.dismissAlerts();
+    const isEdit = !!request.id;
     const call$ = request.id
       ? this.api.updateMovie(request.id, request.payload)
       : this.api.createMovie(request.payload);
@@ -68,10 +77,17 @@ export class MovieList implements OnInit, OnDestroy {
     this.subscription.add(
       call$.subscribe({
         error: (e: HttpErrorResponse) => {
-          console.error(`Errore salvataggio film: ${e.status} - ${e.message}`);
+          if (e.status === 403) {
+            this.errorMessage.set('Non hai i permessi per modificare o eliminare questo film.');
+          } else {
+            this.errorMessage.set('Errore durante il salvataggio del film.');
+          }
         },
         complete: () => {
           this.selectedMovie.set(null);
+          this.successMessage.set(
+            isEdit ? 'Film aggiornato con successo.' : 'Film aggiunto al catalogo.',
+          );
           this.onGetMovieList();
         },
       }),
@@ -79,12 +95,18 @@ export class MovieList implements OnInit, OnDestroy {
   }
 
   onDeleteMovie(movieId: number): void {
+    this.dismissAlerts();
     this.subscription.add(
       this.api.deleteMovie(movieId).subscribe({
         error: (e: HttpErrorResponse) => {
-          console.error(`Errore eliminazione film: ${e.status} - ${e.message}`);
+          if (e.status === 403) {
+            this.errorMessage.set('Non hai i permessi per modificare o eliminare questo film.');
+          } else {
+            this.errorMessage.set('Errore durante la rimozione del film.');
+          }
         },
         complete: () => {
+          this.successMessage.set('Film eliminato dal catalogo.');
           this.onGetMovieList();
         },
       }),

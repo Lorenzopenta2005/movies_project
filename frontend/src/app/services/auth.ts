@@ -18,4 +18,18 @@ export class Auth {
   logout(): Observable<object> {
     return this.http.post<object>(`${this.API_URL}/logout/`, {});
   }
+
+  register(
+    username: string,
+    email: string,
+    password1: string,
+    password2: string,
+  ): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.API_URL}/registration/`, {
+      username,
+      email,
+      password1,
+      password2,
+    });
+  }
 }

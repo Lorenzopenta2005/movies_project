@@ -15,6 +15,31 @@
         </button>
       </div>
       <hr />
+
+      @if (errorMessage()) {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          {{ errorMessage() }}
+          <button
+            type="button"
+            class="btn-close"
+            aria-label="Chiudi"
+            (click)="dismissAlerts()"
+          ></button>
+        </div>
+      }
+
+      @if (successMessage()) {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+          {{ successMessage() }}
+          <button
+            type="button"
+            class="btn-close"
+            aria-label="Chiudi"
+            (click)="dismissAlerts()"
+          ></button>
+        </div>
+      }
+
       <div class="movie-container">
         @for (movie of movieList(); track movie.id) {
           <app-movie-item
