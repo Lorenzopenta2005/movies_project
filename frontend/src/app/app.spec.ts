@@ -1,12 +1,15 @@
+import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
-    })
-      .compileComponents();
+      providers: [provideRouter([]), provideHttpClient()],
+    }).compileComponents();
   });
 
   it('should create the app', () => {
@@ -15,10 +18,12 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should reflect login state from localStorage', () => {
     const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, movies_project_frontend');
+    const app = fixture.componentInstance;
+    expect(app.isUserLogged()).toBe(false);
+
+    localStorage.setItem('token', 'token-di-prova');
+    expect(app.isUserLogged()).toBe(true);
   });
 });
